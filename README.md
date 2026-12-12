@@ -7,6 +7,7 @@ Small PowerShell scripts that each do one basic thing on Windows.
 | [`Open-YouTube.ps1`](Open-YouTube.ps1) | Opens YouTube in the default browser. |
 | [`Notepad-HelloWorld.ps1`](Notepad-HelloWorld.ps1) | Opens Notepad and types "Hello, World!" into it. |
 | [`Terminal-HelloWorld.ps1`](Terminal-HelloWorld.ps1) | Opens a new PowerShell window that prints "Hello, World!". |
+| [`Speak-HelloWorld.ps1`](Speak-HelloWorld.ps1) | Says "Hello, World!" aloud with the built-in Windows voice. |
 | [`Download-Duck.ps1`](Download-Duck.ps1) | Downloads a PNG of a duck and saves it to the desktop as `duck.png`. |
 
 ## Running a script
