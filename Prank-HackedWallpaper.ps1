@@ -29,10 +29,23 @@ public static extern int SystemParametersInfo(int a, int u, string p, int w);
 '@
 $SET = 20; $GET = 19; $UPDATE = 3
 
-# Remember the current wallpaper path so it can be put back.
-$old = New-Object System.Text.StringBuilder 600
-[void]$spi::SystemParametersInfo($GET, $old.Capacity, $old, 0)
-$oldPath = $old.ToString()
+# Remember the current wallpaper so it can be put back. The registry value is the reliable source;
+# SystemParametersInfo(GET) returns empty on some machines (transcoded or slideshow wallpapers).
+$oldPath = ""
+$oldStyle = $null
+$oldTile = $null
+try {
+    $rk = Get-ItemProperty "HKCU:\Control Panel\Desktop" -ErrorAction Stop
+    $oldPath = [string]$rk.Wallpaper
+    $oldStyle = $rk.WallpaperStyle
+    $oldTile = $rk.TileWallpaper
+}
+catch { }
+if (-not $oldPath) {
+    $sb = New-Object System.Text.StringBuilder 600
+    [void]$spi::SystemParametersInfo($GET, $sb.Capacity, $sb, 0)
+    $oldPath = $sb.ToString()
+}
 
 # Draw the picture at the size of the whole virtual screen.
 $screen = [System.Windows.Forms.SystemInformation]::VirtualScreen
@@ -67,5 +80,12 @@ $bmp.Dispose()
 
 if ($Seconds -gt 0) {
     Start-Sleep -Seconds $Seconds
-    if ($oldPath) { [void]$spi::SystemParametersInfo($SET, 0, $oldPath, $UPDATE) }
+    if ($oldPath) {
+        try {
+            if ($null -ne $oldStyle) { Set-ItemProperty "HKCU:\Control Panel\Desktop" -Name WallpaperStyle -Value $oldStyle }
+            if ($null -ne $oldTile) { Set-ItemProperty "HKCU:\Control Panel\Desktop" -Name TileWallpaper -Value $oldTile }
+        }
+        catch { }
+        [void]$spi::SystemParametersInfo($SET, 0, $oldPath, $UPDATE)
+    }
 }
