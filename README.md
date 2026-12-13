@@ -10,6 +10,20 @@ Small PowerShell scripts that each do one basic thing on Windows.
 | [`Speak-HelloWorld.ps1`](Speak-HelloWorld.ps1) | Says "Hello, World!" aloud with the built-in Windows voice. |
 | [`Download-Duck.ps1`](Download-Duck.ps1) | Downloads a PNG of a duck and saves it to the desktop as `duck.png`. |
 
+## Pranks
+
+Harmless, reversible pranks. Each changes nothing lasting, cleans up after itself, and downloads nothing.
+
+| Script | What it does |
+| --- | --- |
+| [`Matrix-WakeNeo.ps1`](Matrix-WakeNeo.ps1) | Green-on-black console that types out the "Wake up, Neo..." scene. Close the window to end it. |
+| [`Matrix-Rain.ps1`](Matrix-Rain.ps1) | Green "Matrix" digital rain in the console until you press a key. Optional `-Seconds` to stop on its own. |
+| [`Prank-HackedWallpaper.ps1`](Prank-HackedWallpaper.ps1) | Sets a black "YOU HAVE BEEN HACKED" wallpaper it draws itself, then puts the old one back (`-Seconds`, default 45). |
+| [`Prank-DesktopDuck.ps1`](Prank-DesktopDuck.ps1) | A little duck waddles across the screen on a see-through window (`-Seconds`, default 30; `-Count`). Click it to dismiss. |
+| [`Prank-MinimizeAll.ps1`](Prank-MinimizeAll.ps1) | Minimises every window again and again for a short while (`-Seconds`, default 20). Nothing is closed. |
+
+Only run these on a computer you own or have permission to use.
+
 ## Running a script
 
 From a copy of this repository:
